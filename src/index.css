@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: #FFF8E7; color: #1E1B3A; font-family: 'Baloo 2', Nunito, system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; min-width: 0; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 4px solid #7B5CFF; outline-offset: 3px; }
+input, textarea, select { font-size: 16px; }
+
+.btn-pop { transition: transform .15s cubic-bezier(.34,1.56,.64,1); }
+.btn-pop:active { transform: scale(.92); }
+
+/* bouncy spring back for the swipe card */
+.card-spring { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.card-fly { transition: transform .35s ease-in, opacity .35s ease-in; }
+.card-in { animation: cardIn .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes cardIn { from { transform: scale(.85) translateY(30px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+.wobble { animation: wobble 2.4s ease-in-out infinite; }
+@keyframes wobble { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+
+.hop { animation: hop .9s cubic-bezier(.34,1.56,.64,1) infinite alternate; }
+@keyframes hop { from { transform: translateY(0) } to { transform: translateY(-18px) } }
+
+.pop-in { animation: popIn .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from { transform: scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
+
+.confetti { position: fixed; top: -12px; width: 12px; height: 16px; border-radius: 3px; z-index: 60; pointer-events: none;
+  animation: fall var(--d) cubic-bezier(.2,.6,.4,1) forwards; }
+@keyframes fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: .9 } }
+
+.star-fly { position: fixed; z-index: 70; pointer-events: none; width: 28px; height: 28px;
+  transition: transform .8s cubic-bezier(.5,-.3,.6,1), opacity .8s ease-in; }
+
+.pulse { animation: pulse .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pulse { 50% { transform: scale(1.35) } }
+
+/* page turn in the reader */
+.page-next { animation: turnNext .55s cubic-bezier(.25,.8,.35,1); transform-origin: left center; }
+.page-prev { animation: turnPrev .55s cubic-bezier(.25,.8,.35,1); transform-origin: right center; }
+[dir=rtl] .page-next { transform-origin: right center; animation-name: turnNextRtl; }
+[dir=rtl] .page-prev { transform-origin: left center; animation-name: turnPrevRtl; }
+@keyframes turnNext { from { transform: perspective(1200px) rotateY(75deg); opacity: .3; box-shadow: -30px 0 40px rgba(0,0,0,.25) } to { transform: perspective(1200px) rotateY(0); opacity: 1 } }
+@keyframes turnPrev { from { transform: perspective(1200px) rotateY(-75deg); opacity: .3 } to { transform: perspective(1200px) rotateY(0); opacity: 1 } }
+@keyframes turnNextRtl { from { transform: perspective(1200px) rotateY(-75deg); opacity: .3 } to { transform: perspective(1200px) rotateY(0); opacity: 1 } }
+@keyframes turnPrevRtl { from { transform: perspective(1200px) rotateY(75deg); opacity: .3 } to { transform: perspective(1200px) rotateY(0); opacity: 1 } }
+
+.no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
